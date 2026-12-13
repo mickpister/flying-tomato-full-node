@@ -472,7 +472,7 @@ Please read the route list against the phone repository and say where they disag
 - The private mirror. A public route must not return a hash, a path, or a file name from it.
 - No published port, and no clearnet address in a record.
 
-Open an issue or a pull request on this repository or on [flying-tomato](https://github.com/mickpister/flying-tomato). Do not include a seed phrase, a private key, an admin token, or a GitHub token.
+Open an issue or a pull request on this repository or on [flying-tomato-android](https://github.com/mickpister/flying-tomato-android). Do not include a seed phrase, a private key, an admin token, or a GitHub token.
 
 ---
 
