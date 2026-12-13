@@ -1,0 +1,26 @@
+# Opt-in Docker Compose overlay for Flying Tomato public exit relays (Decisions 1 & 2).
+# Never enabled by default: `docker-compose.yml` stays zero-port with `cap_drop: ALL`.
+# Usage (generated automatically by ./install.sh when opting into a public exit):
+#   docker compose -f docker-compose.yml -f docker-compose.exit.yml up -d
+services:
+  node:
+    environment:
+      - TOMATO_NETWORK=${TOMATO_NETWORK:-live}
+      - TOMATO_EXIT_MODE=${TOMATO_EXIT_MODE:-public}
+      - TOMATO_EXIT_FAMILIES=${TOMATO_EXIT_FAMILIES:-v4}
+      - TOMATO_I2P_PORT=${TOMATO_I2P_PORT:-14567}
+      - TOMATO_I2P_TRANSIT=${TOMATO_I2P_TRANSIT:-false}
+      - TOMATO_NOTICE_PORT=${TOMATO_NOTICE_PORT:-8080}
+      - TOMATO_ABUSE_CONTACT=${TOMATO_ABUSE_CONTACT:-}
+      - TOMATO_RLN_ROOT=${TOMATO_RLN_ROOT:-}
+      - TOMATO_I2PCONTROL_PORT=${TOMATO_I2PCONTROL_PORT:-7650}
+      - TOMATO_I2PCONTROL_HTTPS=${TOMATO_I2PCONTROL_HTTPS:-}
+      - TOMATO_I2PCONTROL_PASSWORD=${TOMATO_I2PCONTROL_PASSWORD:-itoopie}
+      # Host nftables table inet ft_exit is applied on the host via scripts/ft-exit-host.sh (container drops ALL caps).
+      - TOMATO_SKIP_HOST_PROFILE_CHECK=${TOMATO_SKIP_HOST_PROFILE_CHECK:-true}
+    ports:
+      # Fixed I2P transport port: NTCP2 (TCP) + SSU2 (UDP) per Decision 2
+      - "${TOMATO_I2P_PORT:-14567}:${TOMATO_I2P_PORT:-14567}/tcp"
+      - "${TOMATO_I2P_PORT:-14567}:${TOMATO_I2P_PORT:-14567}/udp"
+      # Required port 80 public exit notice (§11.7)
+      - "80:${TOMATO_NOTICE_PORT:-8080}/tcp"

@@ -1,0 +1,34 @@
+services:
+  node:
+    build: .
+    image: flying-tomato-node:1
+    init: true
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    logging:
+      driver: "none"
+    environment:
+      - TOMATO_NETWORK=${TOMATO_NETWORK:-live}
+      - TOMATO_EXIT_MODE=${TOMATO_EXIT_MODE:-none}
+      - TOMATO_EXIT_FAMILIES=${TOMATO_EXIT_FAMILIES:-}
+      - TOMATO_I2P_PORT=${TOMATO_I2P_PORT:-0}
+      - TOMATO_I2P_TRANSIT=${TOMATO_I2P_TRANSIT:-false}
+      - TOMATO_NOTICE_PORT=${TOMATO_NOTICE_PORT:-8080}
+      - TOMATO_ABUSE_CONTACT=${TOMATO_ABUSE_CONTACT:-}
+      - TOMATO_SWARM_MAX=${TOMATO_SWARM_MAX:-}
+      - TOMATO_UPLOAD_KBPS=${TOMATO_UPLOAD_KBPS:-}
+      - TOMATO_BEACON_GROUP_PK=${TOMATO_BEACON_GROUP_PK:-}
+      - TOMATO_AUDITOR_KEYS=${TOMATO_AUDITOR_KEYS:-}
+      - TOMATO_RLN_ROOT=${TOMATO_RLN_ROOT:-}
+      - TOMATO_I2PCONTROL_PORT=${TOMATO_I2PCONTROL_PORT:-7650}
+      - TOMATO_I2PCONTROL_HTTPS=${TOMATO_I2PCONTROL_HTTPS:-}
+      - TOMATO_I2PCONTROL_PASSWORD=${TOMATO_I2PCONTROL_PASSWORD:-itoopie}
+      - TOMATO_SKIP_HOST_PROFILE_CHECK=${TOMATO_SKIP_HOST_PROFILE_CHECK:-false}
+    volumes:
+      - tomato:/data
+    # No host ports. The only address is the garlic destination.
+volumes:
+  tomato:

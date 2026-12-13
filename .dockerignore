@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+tests
+docs
+.env
+.env.*
+*.ftx
+*.token
+data/
+logo.png
+README.md
