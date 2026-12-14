@@ -39,6 +39,7 @@ Curious? Pick a browser to explore `.tomato` sites in minutes, run a full node o
 | **Linux Browser** | Dual-Mode `.tomato` DINS, ZK-Gopher Search & Fail-Closed Exit-Relay Browser (Debian/Ubuntu) | [`mickpister/flying-tomato-linux-browser`](https://github.com/mickpister/flying-tomato-linux-browser) |
 | **Windows Browser** | Native Edge WebView2 + DPAPI `.tomato` DINS & Fail-Closed Exit-Relay Browser | [`mickpister/flying-tomato-windows-browser`](https://github.com/mickpister/flying-tomato-windows-browser) |
 | **macOS Browser** | Native Cocoa `WKWebView` + Keychain `.tomato` DINS & Fail-Closed Exit-Relay Browser | [`mickpister/flying-tomato-mac-browser`](https://github.com/mickpister/flying-tomato-mac-browser) |
+| **Bitcoin Full Node** | Standalone Post-Quantum Bitcoin Core (`2mato1z...` / Dual-Mode P2TR+Annex) with Embedded C++20 Flying Tomato Full Node | [`mickpister/bitcoin-flying-tomato`](https://github.com/mickpister/bitcoin-flying-tomato) |
 | **Technical White Paper** | 39-Page Architecture Specification & Formal Proofs by **Hastiin Hóyą́** (9 TikZ Diagrams) | [`whitepaper/flying-tomato-whitepaper.pdf`](./whitepaper/flying-tomato-whitepaper.pdf) |
 
 ---
@@ -476,7 +477,7 @@ Please read the route list against the phone repository and say where they disag
 - The private mirror. A public route must not return a hash, a path, or a file name from it.
 - No published port, and no clearnet address in a record.
 
-Open an issue or a pull request on this repository or on [flying-tomato](https://github.com/mickpister/flying-tomato). Do not include a seed phrase, a private key, an admin token, or a GitHub token.
+Open an issue or a pull request on this repository or on [flying-tomato-android](https://github.com/mickpister/flying-tomato-android). Do not include a seed phrase, a private key, an admin token, or a GitHub token.
 
 ---
 
